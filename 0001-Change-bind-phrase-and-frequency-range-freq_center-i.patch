@@ -1,0 +1,50 @@
+From 29dde7204f57c33e5e4592fec0f11ce23e90c466 Mon Sep 17 00:00:00 2001
+From: 21savage <kkravcuk334@gmail.com>
+Date: Sat, 22 Aug 2026 13:31:36 +0300
+Subject: [PATCH] Change bind phrase and frequency range,freq_center in
+ fhss.cpp
+
+---
+ src/lib/FHSS/FHSS.cpp | 2 +-
+ src/user_defines.txt  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/lib/FHSS/FHSS.cpp b/src/lib/FHSS/FHSS.cpp
+index bb87318c..156e3c42 100644
+--- a/src/lib/FHSS/FHSS.cpp
++++ b/src/lib/FHSS/FHSS.cpp
+@@ -19,7 +19,7 @@
+ const fhss_config_t domains[] = {
+     {"AU915",  FREQ_HZ_TO_REG_VAL(915500000), FREQ_HZ_TO_REG_VAL(926900000), 20, 921000000},
+     {"FCC915", FREQ_HZ_TO_REG_VAL(903500000), FREQ_HZ_TO_REG_VAL(926900000), 40, 915000000},
+-    {"EU868",  FREQ_HZ_TO_REG_VAL(863275000), FREQ_HZ_TO_REG_VAL(869575000), 13, 868000000},
++    {"EU868",  FREQ_HZ_TO_REG_VAL(650000000), FREQ_HZ_TO_REG_VAL(670000000), 13, 660000000},
+     {"IN866",  FREQ_HZ_TO_REG_VAL(865375000), FREQ_HZ_TO_REG_VAL(866950000), 4, 866000000},
+     {"AU433",  FREQ_HZ_TO_REG_VAL(433420000), FREQ_HZ_TO_REG_VAL(434420000), 3, 434000000},
+     {"EU433",  FREQ_HZ_TO_REG_VAL(433100000), FREQ_HZ_TO_REG_VAL(434450000), 3, 434000000},
+diff --git a/src/user_defines.txt b/src/user_defines.txt
+index c74dda4f..1df0a8a3 100644
+--- a/src/user_defines.txt
++++ b/src/user_defines.txt
+@@ -11,14 +11,14 @@
+ ### BINDING PHRASE: ###
+ # Uncomment the line below to use a hardcoded binding phrase
+ # Leave commented to use traditional binding
+-#-DMY_BINDING_PHRASE="default ExpressLRS binding phrase"
++-DMY_BINDING_PHRASE="second bind phrase"
+ 
+ 
+ ### REGULATORY DOMAIN: ###
+ 
+ # Domain is used to define correct frequency band for 900MHz hardware.
+ #-DRegulatory_Domain_AU_915
+-#-DRegulatory_Domain_EU_868
++-DRegulatory_Domain_EU_868
+ #-DRegulatory_Domain_IN_866
+ #-DRegulatory_Domain_AU_433
+ #-DRegulatory_Domain_EU_433
+
+base-commit: a9d4a9cb5b5687c4c9d7e9e7fbdf44ad93651da6
+-- 
+2.48.1
+
